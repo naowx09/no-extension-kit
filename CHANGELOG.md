@@ -21,3 +21,9 @@
 - Removed the expectation that Copilot must retrieve deeper NO Extension Kit files to proceed safely.
 - Clarified that deeper Kit files are actual artifacts or specialist references, retrieved only when an implementation step needs them.
 - Tightened Workflow C so Project Inventory/reporting is preferred over manual file-tree collection when deeper target-project source is inaccessible.
+### B005 — Single README and retrieval ladder
+- Removed `AI_START_HERE.md`; the root README is now the single Copilot/human operating manual.
+- Added the complete deeper-file retrieval ladder directly to README.
+- Standardized Workflow C inventory, selected-source, Git/build/test/error report filenames.
+- Added authority rule: current target-project source and current `main` README override historical handovers/blueprints when they conflict.
+- Kept deeper repository content as implementation artifacts and specialist references rather than mandatory Copilot web reading.

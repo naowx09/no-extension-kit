@@ -3,7 +3,9 @@
 **Adobe Extension Development System**  
 **Build • Maintain • Recover • Release**
 
-NO Extension Kit is a Git-first, Copilot-friendly system for Adobe extension work. **This README is the primary operating manual for Copilot and humans.** If a Copilot chat can retrieve this repository page, it has enough Kit guidance to begin safely. It must not ask you to manually provide other NO Extension Kit files merely because its web reader cannot open them.
+NO Extension Kit is a Git-first, Copilot-first system for Adobe extension work. **This README is the single authoritative operating manual for Copilot and humans.** If Copilot can retrieve this repository page, it has enough Kit guidance to begin safely.
+
+When older handovers, blueprints, cached pages, or historical documents conflict with this repository, **the current `main` README and the current target-project source win**. Historical material is context, not current operating authority.
 
 ## 1. What are we doing?
 
@@ -17,10 +19,10 @@ Choose the task:
 
 ## 2. How can we work?
 
-Use the Workflow Bridge only when delivery becomes relevant:
+Choose the Workflow Bridge when delivery becomes relevant:
 - **A — Direct Workspace:** AI can access/edit the development workspace.
-- **B — File Transfer:** files/ZIPs can move to the development machine.
-- **C — Text Bridge:** only text can move. Prefer one atomic Bootstrap / Update / Publish / Release script and one compact report back.
+- **B — File Transfer:** files or ZIPs can move to the development machine.
+- **C — Text Bridge:** only text can move. Prefer one atomic script per stage and one compact report back.
 - **D — Recovery / Limited Access:** source or tools are incomplete; inventory first.
 - **E — Help Me Choose:** ask a short preflight and choose the safest mode.
 
@@ -30,14 +32,14 @@ Do not interrupt early product planning with environment questions when delivery
 
 Before implementation:
 1. understand intended behavior and scope;
-2. identify project-specific IDs, persistence/data contracts, compatibility risks, test plan, and rollback;
+2. identify project-specific IDs, persistent-data contracts, compatibility risks, validation, rollback, and delivery mode;
 3. for an existing project, preserve working architecture unless there is a concrete reason to change it;
 4. present the proposed plan;
 5. wait for explicit approval such as **“let’s go.”**
 
 ## 4. Existing Project Adoption
 
-Organize the review as:
+Organize findings as:
 - **KEEP** — proven architecture/behavior to preserve.
 - **ADD** — missing infrastructure that can be introduced safely.
 - **INVESTIGATE** — uncertain areas requiring evidence.
@@ -45,25 +47,78 @@ Organize the review as:
 
 Do not replace an existing project with the generic Starter just for consistency.
 
-## 5. Source access: keep it simple
+## 5. Retrieving deeper files
 
-This README is enough to operate the Kit. **Do not ask the user to provide `AI_START_HERE.md`, Kit docs, `kit.json`, templates, or other NO Extension Kit internals simply because the AI web reader cannot retrieve them.**
+**Do not ask the user to provide NO Extension Kit internals merely because Copilot cannot web-read them.** This README defines how the Kit operates.
 
-Request a Kit artifact only when the current implementation step actually needs that artifact. The development/admin PC can obtain the real repository files through Git/GitHub even when Copilot cannot web-read them.
+First decide what kind of material is missing.
 
-For a target extension, never invent missing source. If deeper source is required:
-1. use whatever project evidence is already accessible;
-2. if that is insufficient, create/request a compact **Project Inventory**;
-3. ask only for the specific target-project files required for the current task, with a reason and an alternative where possible.
+### A. NO Extension Kit artifact needed
 
-Typical target-project evidence may include `CSXS/manifest.xml`, the panel entry HTML/JavaScript, the main JSX/ExtendScript host file, `package.json`, build scripts, GitHub workflows, and release/update metadata — but request only what the current change actually needs.
+Examples: `starter/`, a template, a deterministic tool, a specialist reference, or a GitHub workflow.
 
-### Workflow C is two-way
+1. Name the exact artifact and why the implementation step needs it.
+2. Prefer retrieving it directly on the development/admin PC from `https://github.com/naowx09/no-extension-kit` using Git/GitHub.
+3. Bring its contents back into Copilot only when Copilot genuinely needs to reason about those contents.
+4. Do not ask the user to manually shuttle Kit files simply because Copilot's web reader cannot open them.
 
-**Copilot → development PC:** one atomic Bootstrap / Update / Publish / Release script.  
-**Development PC → Copilot:** compact Project Inventory / selected-file / status / diff / test / error report.
+### B. Target-extension source needed
 
-If Copilot cannot inspect an existing repository deeply and Workflow C is available, **offer one atomic Project Inventory script before asking the user to manually collect a file tree or many files.**
+Never invent unseen source and do not request the whole project by default.
+
+Use this ladder:
+
+`Public/project overview → Project Inventory → Selected Source Report → one additional specific file only if necessary`
+
+#### Step 1 — Project Inventory
+
+If deeper target-project source cannot be inspected, and source is actually needed, first offer a Project Inventory.
+
+Under **Workflow C**, prefer one atomic PowerShell inventory script on the development/admin PC. The script may clone/pull the repository when appropriate, inspect it read-only, and write:
+
+`NOEK_PROJECT_INVENTORY.txt`
+
+The inventory should contain compact facts such as repository/branch/HEAD, clean/dirty state, relevant file tree, manifest path and safe identity metadata, build/test commands, GitHub workflows, release/update metadata, likely entry files, compatibility-sensitive artifacts, and evidence that is missing or inaccessible.
+
+The user copies the single TXT report back into Copilot.
+
+#### Step 2 — Selected Source Report
+
+After reading the inventory, request only files needed for the current task. For each request give:
+- exact path;
+- why the file is required or useful;
+- an acceptable alternative/excerpt if unavailable.
+
+Under **Workflow C**, prefer one atomic collector script that produces:
+
+`NOEK_SELECTED_SOURCE_REPORT.txt`
+
+The report should contain only the requested text source files, clearly separated by path. The user copies this single TXT report back into Copilot.
+
+#### Step 3 — Further evidence only when necessary
+
+Request another file only when the selected source reveals a material dependency. Avoid expanding into the entire repository without a concrete reason.
+
+### Standard Workflow C reports
+
+Development/admin PC → Copilot:
+- `NOEK_PROJECT_INVENTORY.txt`
+- `NOEK_SELECTED_SOURCE_REPORT.txt`
+- `NOEK_GIT_REPORT.txt`
+- `NOEK_BUILD_REPORT.txt`
+- `NOEK_TEST_REPORT.txt`
+- `NOEK_ERROR_REPORT.txt`
+
+Copilot → development/admin PC:
+- **BOOTSTRAP** — establish/reconstruct a project.
+- **INVENTORY / COLLECT SOURCE** — gather compact evidence for Copilot.
+- **UPDATE** — apply an approved change and validate it.
+- **PUBLISH** — commit/push only after required runtime testing.
+- **RELEASE** — version/tag/release only after release preflight.
+
+### Binary and specialist artifacts
+
+Do not dump arbitrary binary data into text reports. Report path, type, size, SHA256, and related schema/source unless a verified binary transport is explicitly needed. Specialist artifacts such as After Effects FFX presets require their own manufacture and runtime validation procedure.
 
 ## 6. Development loop
 
@@ -77,29 +132,29 @@ Pushing development source is not the same as releasing to users. Static/build c
 
 A green CI run is not the final gate. The actual distributed package must install and pass a production smoke test.
 
-## 8. Automation rule
+## 8. Atomic automation rule
 
-Text Bridge stage scripts must be atomic:
+Text Bridge stage scripts must execute as one controlled stage:
 
 `preflight → perform work → validate → continue only if PASS → authorized commit/push/release → report the real result`
 
-Scripts must stop after failure and must never claim success for steps that did not complete.
+Scripts must stop after failure and never claim success for downstream steps that did not complete.
 
-## 9. Deeper repository files
+## 9. Repository structure
 
-Deeper files remain useful as **actual artifacts and specialist references**, not mandatory web reading for Copilot:
+Deeper files are **artifacts and specialist references**, not mandatory Copilot web reading:
 - `starter/` — reusable source seed for a new project.
-- `templates/` — standard report/checklist artifacts.
+- `templates/` — standard reports/checklists.
 - `tools/` — deterministic automation/validation helpers.
-- `.github/workflows/` — repository deployment/release automation.
+- `.github/workflows/` — deployment/release automation.
 - `docs/` — detailed engineering reference and advanced procedures.
-- `AI_START_HERE.md` — optional expanded AI reference; this README remains the primary entry point.
+- `site/` — human-friendly GitHub Pages front end.
 
-When an implementation step needs one of these artifacts, retrieve it on the development machine from GitHub or use the relevant Workflow Bridge method.
+When implementation needs one of these, retrieve the artifact on the development machine from GitHub or use the appropriate Workflow Bridge.
 
 ## 10. Advanced compatibility-sensitive work
 
-Some tasks require specialist evidence and real host testing. For After Effects pseudo effects, for example, preserve released identities, use deliberately short match names, manufacture authoritative presets in After Effects, remove custom registration for portability testing, and verify application/persistence/supported environments before release. Use the detailed procedure when a project actually contains pseudo effects.
+Some tasks require specialist evidence and real-host testing. For After Effects pseudo effects, preserve released identities, keep match names deliberately short, manufacture authoritative presets in After Effects, remove custom registration for portability testing, and verify application, persistence, and supported environments before release. Use the specialist reference only when the target project actually contains pseudo effects.
 
 ## Simple Copilot prompts
 
@@ -109,4 +164,4 @@ Some tasks require specialist evidence and real host testing. For After Effects 
 
 ### Existing project
 > Use my NO Extension Kit: https://github.com/naowx09/no-extension-kit  
-> I want to continue [PROJECT/REPOSITORY]. Follow the README existing-project workflow. If deeper source is unavailable, use Project Inventory / selective retrieval rather than asking me for the whole repository. Review first and wait for “let’s go”.
+> I want to continue [PROJECT/REPOSITORY]. Follow the README existing-project workflow. If deeper source is unavailable, use the retrieval ladder and Workflow C automation rather than asking me for the whole repository. Review first and wait for “let’s go”.
