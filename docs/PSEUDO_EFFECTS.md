@@ -1,0 +1,3 @@
+# Advanced: After Effects Pseudo Effects
+
+Use project-specific short match names and treat a released match name as an API contract. Keep the complete match name at 27 characters or fewer as a conservative manufacturing rule. Manufacture the authoritative FFX in After Effects, preferably the oldest AE version you intend to support; remove custom registration for portability testing; verify application, controls, persistence/save-reopen and forward-version compatibility; archive schema, helper, text-safe FFX, SHA256 and test evidence. Version incompatible schemas instead of mutating a released identity. Never copy another product's real pseudo-effect match name.

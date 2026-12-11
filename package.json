@@ -1,0 +1,11 @@
+{
+  "name": "no-extension-kit",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "check": "node tools/validate-kit.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

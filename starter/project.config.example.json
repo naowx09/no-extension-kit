@@ -1,0 +1,13 @@
+{
+  "productName": "REPLACE_ME_PRODUCT_NAME",
+  "slug": "REPLACE_ME_SLUG",
+  "bundleId": "com.REPLACE_ME.bundle",
+  "extensionId": "com.REPLACE_ME.panel",
+  "devBundleId": "com.REPLACE_ME.dev",
+  "devExtensionId": "com.REPLACE_ME.dev.panel",
+  "version": "0.1.0",
+  "host": "AEFT",
+  "hostMinVersion": "24.0",
+  "hostMaxVersion": "99.9",
+  "repository": "https://github.com/REPLACE_ME_OWNER/REPLACE_ME_REPO"
+}

@@ -1,0 +1,13 @@
+# Release Checklist
+- [ ] clean/synchronized main
+- [ ] version + release notes
+- [ ] Dev regression passed
+- [ ] compatibility testing where relevant
+- [ ] release-prep commit pushed
+- [ ] signing/release prerequisites verified
+- [ ] tag points to intended commit
+- [ ] CI build/sign passed
+- [ ] checksum/signature verified
+- [ ] real production package installed
+- [ ] production smoke test passed
+- [ ] previous stable release retained

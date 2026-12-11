@@ -1,0 +1,1 @@
+(function(){"use strict";document.getElementById("ping").addEventListener("click",function(){var out=document.getElementById("status");if(typeof CSInterface!=="function"){out.textContent="Supply official Adobe CSInterface.js first.";return;}new CSInterface().evalScript("NOEK_ping()",function(r){out.textContent=r||"No response";});});})();

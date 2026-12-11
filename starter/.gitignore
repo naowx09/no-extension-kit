@@ -1,0 +1,7 @@
+node_modules/
+dist/
+project.config.json
+*.p12
+*.pem
+*.key
+.DS_Store

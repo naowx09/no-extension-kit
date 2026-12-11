@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path');const r=path.resolve(__dirname,'..'),d=path.join(r,'dist','extension');fs.rmSync(path.join(r,'dist'),{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});for(const f of ['CSXS','css','js','jsx','index.html'])fs.cpSync(path.join(r,f),path.join(d,f),{recursive:true});console.log('Built',d);

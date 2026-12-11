@@ -1,0 +1,11 @@
+{
+  "name": "no-extension-kit-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "configure": "node tools/configure.js",
+    "check": "node tools/check-project.js",
+    "build": "node tools/build.js",
+    "test": "npm run check && npm run build"
+  }
+}
