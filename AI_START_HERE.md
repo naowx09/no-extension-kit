@@ -19,6 +19,9 @@ Ask how project files can be handled, unless the user already said.
 
 Read `docs/WORKFLOW_BRIDGE.md` when B/C/D materially changes delivery.
 
+### Workflow C delivery rule
+Prefer **one stage script** over many manual commands. Choose **Bootstrap / Update / Publish / Release**. Use Safe mode by default for local changes; Full mode is allowed only when the user explicitly requests remote actions. Preserve the human Adobe runtime-test gate before Publish/Release for application changes.
+
 ## Step 3 — Inspect before editing
 For a new project, propose architecture, IDs, Dev identity, supported hosts, testing and release plan.
 For an existing project, inspect it and produce `templates/ADOPTION_REPORT.md` first.
