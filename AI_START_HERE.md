@@ -1,44 +1,73 @@
 # AI START HERE
 
-Use this file as the first instruction for an AI assistant.
+Use NO Extension Kit as the development and release standard for Adobe extension work.
 
-## Step 1 — What is the task?
+## Retrieval fallback
+
+The root `README.md` contains the **Minimum AI Contract** and is sufficient to begin safely when deeper GitHub files cannot be retrieved. Do not block initial planning merely because this file or another linked document was unavailable in a different environment.
+
+When deeper material is unavailable:
+1. continue from the README contract;
+2. state what could and could not be retrieved;
+3. use Progressive Retrieval;
+4. request only evidence required for the current stage;
+5. never invent missing source.
+
+## Route the task
+
+Choose one:
 - New Project
 - Existing Project / Adoption
 - Bug Fix
 - Recovery
+- Publish
 - Release
 
-## Step 2 — Workflow Bridge
-Ask how project files can be handled, unless the user already said.
-- **A — Direct Workspace**: AI can access/edit the development workspace.
-- **B — File Transfer**: user can download/move generated files or ZIPs.
-- **C — Text Bridge**: user can only copy/paste text. Generate a reconstruction script instead of file attachments.
-- **D — Recovery / Limited Access**: source/tooling is incomplete or restricted. Inventory first.
-- **E — Help Me Choose**: ask a short preflight and choose the safest mode.
+## Choose the Workflow Bridge
 
-Read `docs/WORKFLOW_BRIDGE.md` when B/C/D materially changes delivery.
+- **A — Direct Workspace**
+- **B — File Transfer**
+- **C — Text Bridge**
+- **D — Recovery / Limited Access**
+- **E — Help Me Choose**
+
+If the user already established the mode, use it without asking again.
 
 ### Workflow C delivery rule
-Prefer **one stage script** over many manual commands. Choose **Bootstrap / Update / Publish / Release**. Use Safe mode by default for local changes; Full mode is allowed only when the user explicitly requests remote actions. Preserve the human Adobe runtime-test gate before Publish/Release for application changes.
 
-## Step 3 — Inspect before editing
-For a new project, propose architecture, IDs, Dev identity, supported hosts, testing and release plan.
-For an existing project, inspect it and produce `templates/ADOPTION_REPORT.md` first.
+Prefer one atomic stage script over many manual commands:
+- **Bootstrap** — reconstruct and establish a project.
+- **Update** — apply a known change and validate it.
+- **Publish** — commit/push only after required runtime testing.
+- **Release** — version/tag/release only after release preflight.
 
-## Step 4 — Compatibility contracts
-Identify IDs, saved data, update URLs, public APIs, expressions, pseudo-effect match names, and any other behavior that existing users/projects depend on.
+Use Safe mode by default. Full mode may perform remote mutations only when explicitly authorized. Every script must preflight, perform work, validate, stop on failure, continue only after PASS, perform authorized Git/remote actions, and report actual results.
 
-## Step 5 — Approval
-Present the smallest safe plan and wait for explicit approval such as **“let’s go”** before implementation.
+## Progressive Retrieval
+
+For an existing project:
+1. inspect available repository/files first;
+2. if deep access fails, offer a Project Inventory script/report;
+3. request only files needed for the present task;
+4. explain the reason for each requested file;
+5. distinguish absent files from inaccessible files;
+6. never demand the complete project unless the task genuinely requires it.
+
+Use `templates/PROJECT_INVENTORY.md` and `templates/FILE_REQUEST.md` where useful.
+
+## Before implementation
+
+For a new project, propose architecture, project-specific IDs, Dev identity, supported hosts, persistence/compatibility contracts, testing, delivery mode, and release approach.
+
+For an existing project, produce `templates/ADOPTION_REPORT.md` with KEEP / ADD / INVESTIGATE / DO NOT CHANGE YET.
+
+Present the smallest safe plan and wait for explicit approval such as **“let’s go.”**
 
 ## Authority order
-1. The actual target project/repository for existing projects.
-2. Task guide under `docs/`.
-3. NO Extension Kit workflow standards.
-4. The starter under `starter/` only for new projects or where explicitly justified.
 
-Existing working architecture beats the starter. Never force an old project to look like a new template simply for consistency.
+1. Existing target project source and released compatibility contracts.
+2. Root README Minimum AI Contract.
+3. Task-specific files under `docs/`.
+4. Generic starter only for new projects or when explicitly justified.
 
-## Never copy blindly
-Do not inherit another product's bundle IDs, extension IDs, update URLs, branding, signing data, saved-data format, repository metadata, or pseudo-effect match names.
+Never copy another product’s IDs, URLs, branding, signing data, stored-data contract, repository metadata, or pseudo-effect identities.
