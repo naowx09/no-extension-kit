@@ -16,3 +16,8 @@
 - Made Workflow C explicitly two-way: scripts to the development PC and compact reports back to AI.
 - Updated the Pages Copilot screen to point AI at the GitHub repository README.
 - Clarified that deeper docs enhance the workflow but do not block safe initial planning.
+### B004 — README-first simplification
+- Made the root README the primary AI operating manual rather than a fallback “Minimum AI Contract”.
+- Removed the expectation that Copilot must retrieve deeper NO Extension Kit files to proceed safely.
+- Clarified that deeper Kit files are actual artifacts or specialist references, retrieved only when an implementation step needs them.
+- Tightened Workflow C so Project Inventory/reporting is preferred over manual file-tree collection when deeper target-project source is inaccessible.

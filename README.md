@@ -3,80 +3,110 @@
 **Adobe Extension Development System**  
 **Build • Maintain • Recover • Release**
 
-NO Extension Kit is a Git-first, AI-friendly system for Adobe extension work. It supports brand-new projects and existing extensions built with different architectures.
+NO Extension Kit is a Git-first, Copilot-friendly system for Adobe extension work. **This README is the primary operating manual for Copilot and humans.** If a Copilot chat can retrieve this repository page, it has enough Kit guidance to begin safely. It must not ask you to manually provide other NO Extension Kit files merely because its web reader cannot open them.
 
-## Minimum AI Contract
+## 1. What are we doing?
 
-If an AI assistant can retrieve only this README, this section is sufficient to begin safely. Deeper files improve the workflow but are not required for initial planning.
+Choose the task:
+- **New Project** — plan and build a new extension.
+- **Existing Project / Adoption** — inspect and improve an independently built extension without forcing Starter architecture.
+- **Bug Fix** — reproduce, propose the smallest safe repair, build Dev, test, then publish.
+- **Recovery** — inventory what survives before rebuilding or modernizing.
+- **Publish** — preserve runtime-tested work in Git/GitHub.
+- **Release** — version/tag/build/sign only after release-candidate testing.
 
-1. **Identify the task:** New Project, Existing Project / Adoption, Bug Fix, Recovery, Publish, or Release.
-2. **Establish the Workflow Bridge:**
-   - **A — Direct Workspace:** AI can access/edit the development workspace.
-   - **B — File Transfer:** files or ZIPs can move to the development machine.
-   - **C — Text Bridge:** only text can move; prefer one atomic Bootstrap / Update / Publish / Release script.
-   - **D — Recovery / Limited Access:** source or tools are incomplete; inventory first.
-   - **E — Help Me Choose:** ask a short preflight and choose the safest mode.
-3. **Plan before implementation:** review architecture, project-specific IDs, data/compatibility contracts, test plan, delivery mode, and rollback.
-4. **Wait for explicit approval:** do not implement until the user says “let’s go” or equivalent.
-5. **Preserve compatibility:** never blindly replace existing bundle IDs, extension IDs, update URLs, saved-data formats, public APIs, expressions, signing setup, or pseudo-effect identities.
-6. **Use the project as authority:** for an existing extension, its working source beats the generic starter. Do not force it into the starter’s folder structure.
-7. **Keep the runtime gate:** static/build checks do not prove Adobe runtime behavior. Build/install Dev, then require the user’s real-host test before Publish or Release.
-8. **Report real outcomes only:** stop after failure; never claim validation, commit, push, deployment, or release unless it actually succeeded.
+## 2. How can we work?
 
-## Progressive Retrieval
+Use the Workflow Bridge only when delivery becomes relevant:
+- **A — Direct Workspace:** AI can access/edit the development workspace.
+- **B — File Transfer:** files/ZIPs can move to the development machine.
+- **C — Text Bridge:** only text can move. Prefer one atomic Bootstrap / Update / Publish / Release script and one compact report back.
+- **D — Recovery / Limited Access:** source or tools are incomplete; inventory first.
+- **E — Help Me Choose:** ask a short preflight and choose the safest mode.
 
-Do not demand an entire project by default and never invent missing source.
+Do not interrupt early product planning with environment questions when delivery is not yet relevant.
 
-1. Use evidence already available from the repository, attachments, handover, or user description.
-2. If source access is incomplete, request or generate a **Project Inventory** first.
-3. Ask only for files needed for the current task and explain why each file is needed.
-4. Missing files are acceptable; distinguish “not present” from “not retrieved.”
-5. Under Workflow C, use a two-way Text Bridge:
-   - **AI → development PC:** Bootstrap / Update / Publish / Release scripts.
-   - **Development PC → AI:** inventory, status, diff, test, build, and error reports.
-6. If deeper NO Extension Kit documents cannot be retrieved, continue safely from this Minimum AI Contract and request a deeper document only when the current task truly requires it.
+## 3. Plan first
 
-### Existing extension: typical first evidence
+Before implementation:
+1. understand intended behavior and scope;
+2. identify project-specific IDs, persistence/data contracts, compatibility risks, test plan, and rollback;
+3. for an existing project, preserve working architecture unless there is a concrete reason to change it;
+4. present the proposed plan;
+5. wait for explicit approval such as **“let’s go.”**
 
-Request only what the intended change requires. Common starting files are:
+## 4. Existing Project Adoption
 
-- `README.md` and `CHANGELOG.md` — current purpose, version, history.
-- `CSXS/manifest.xml` — extension identity and supported Adobe hosts.
-- `index.html` plus main panel JavaScript/CSS — panel UI and browser-side behavior.
-- main `.jsx` / ExtendScript host file — Adobe-side operations.
-- `package.json`, build tools, `.github/workflows/`, release/update metadata — only when build, maintenance, signing, publishing, or release work is relevant.
-
-If repository contents cannot be inspected through chat, offer a Project Inventory script rather than asking the user to paste the full project.
-
-## Existing Project Adoption
-
-Before changing an independently built extension, produce a NO Extension Kit Adoption Report:
-
-- **KEEP** — proven architecture or behavior that should remain.
+Organize the review as:
+- **KEEP** — proven architecture/behavior to preserve.
 - **ADD** — missing infrastructure that can be introduced safely.
 - **INVESTIGATE** — uncertain areas requiring evidence.
-- **DO NOT CHANGE YET** — compatibility-sensitive identities, data, contracts, or workflows.
+- **DO NOT CHANGE YET** — IDs, saved-data formats, release/update contracts, expressions, effect identities, or other compatibility-sensitive behavior.
 
-Then propose staged, revertible changes and wait for approval.
+Do not replace an existing project with the generic Starter just for consistency.
 
-## Everyday development loop
+## 5. Source access: keep it simple
 
-`Pull → Edit → Build Dev → Test in Adobe host → Commit → Push`
+This README is enough to operate the Kit. **Do not ask the user to provide `AI_START_HERE.md`, Kit docs, `kit.json`, templates, or other NO Extension Kit internals simply because the AI web reader cannot retrieve them.**
 
-Pushing development source is not the same as releasing to users.
+Request a Kit artifact only when the current implementation step actually needs that artifact. The development/admin PC can obtain the real repository files through Git/GitHub even when Copilot cannot web-read them.
 
-## Release loop
+For a target extension, never invent missing source. If deeper source is required:
+1. use whatever project evidence is already accessible;
+2. if that is insufficient, create/request a compact **Project Inventory**;
+3. ask only for the specific target-project files required for the current task, with a reason and an alternative where possible.
+
+Typical target-project evidence may include `CSXS/manifest.xml`, the panel entry HTML/JavaScript, the main JSX/ExtendScript host file, `package.json`, build scripts, GitHub workflows, and release/update metadata — but request only what the current change actually needs.
+
+### Workflow C is two-way
+
+**Copilot → development PC:** one atomic Bootstrap / Update / Publish / Release script.  
+**Development PC → Copilot:** compact Project Inventory / selected-file / status / diff / test / error report.
+
+If Copilot cannot inspect an existing repository deeply and Workflow C is available, **offer one atomic Project Inventory script before asking the user to manually collect a file tree or many files.**
+
+## 6. Development loop
+
+`Pull → Edit → Build Dev → Test in the real Adobe host → Commit → Push`
+
+Pushing development source is not the same as releasing to users. Static/build checks do not prove Adobe runtime behavior.
+
+## 7. Release loop
 
 `Choose version → Prepare → Test release candidate → Commit/Push → Tag → CI Build/Sign → Install/test real package → Roll out`
 
-A green CI run is not the final gate; the actual distributed package must be installed and smoke-tested.
+A green CI run is not the final gate. The actual distributed package must install and pass a production smoke test.
 
-## Documentation and starter
+## 8. Automation rule
 
-- `AI_START_HERE.md` — fuller AI routing and fallback rules.
-- `docs/` — detailed new/existing/recovery/testing/release guidance.
-- `templates/` — Adoption Report, Project Inventory, File Request, and release templates.
-- `starter/` — sanitized CEP seed for new projects. It is not a compulsory architecture for existing projects.
-- `site/` — human-friendly GitHub Pages front end.
+Text Bridge stage scripts must be atomic:
 
-Git is the source of truth. GitHub Pages is the human-friendly front door. Release ZIPs are versioned snapshots.
+`preflight → perform work → validate → continue only if PASS → authorized commit/push/release → report the real result`
+
+Scripts must stop after failure and must never claim success for steps that did not complete.
+
+## 9. Deeper repository files
+
+Deeper files remain useful as **actual artifacts and specialist references**, not mandatory web reading for Copilot:
+- `starter/` — reusable source seed for a new project.
+- `templates/` — standard report/checklist artifacts.
+- `tools/` — deterministic automation/validation helpers.
+- `.github/workflows/` — repository deployment/release automation.
+- `docs/` — detailed engineering reference and advanced procedures.
+- `AI_START_HERE.md` — optional expanded AI reference; this README remains the primary entry point.
+
+When an implementation step needs one of these artifacts, retrieve it on the development machine from GitHub or use the relevant Workflow Bridge method.
+
+## 10. Advanced compatibility-sensitive work
+
+Some tasks require specialist evidence and real host testing. For After Effects pseudo effects, for example, preserve released identities, use deliberately short match names, manufacture authoritative presets in After Effects, remove custom registration for portability testing, and verify application/persistence/supported environments before release. Use the detailed procedure when a project actually contains pseudo effects.
+
+## Simple Copilot prompts
+
+### New project
+> Use my NO Extension Kit: https://github.com/naowx09/no-extension-kit  
+> I want to build [THING]. Follow the README, review the plan first, and do not implement until I say “let’s go”.
+
+### Existing project
+> Use my NO Extension Kit: https://github.com/naowx09/no-extension-kit  
+> I want to continue [PROJECT/REPOSITORY]. Follow the README existing-project workflow. If deeper source is unavailable, use Project Inventory / selective retrieval rather than asking me for the whole repository. Review first and wait for “let’s go”.
